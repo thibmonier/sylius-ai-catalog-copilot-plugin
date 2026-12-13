@@ -70,7 +70,7 @@ final class AdminRateLimitTest extends WebTestCase
         ]);
 
         self::assertResponseRedirects($this->productUrl($product) . '#tmonier-ai-copilot');
-        $crawler = $this->client->followRedirect();
+        $this->client->followRedirect();
         self::assertSelectorExists(
             '[data-test-sylius-flash-message-type="error"]',
             'A rate-limit flash error must be shown.',
