@@ -51,7 +51,7 @@ final class Configuration implements ConfigurationInterface
                         ->scalarNode('platform')->info('Service id of the Symfony AI platform, e.g. "ai.platform.mistral".')->defaultNull()->end()
                         ->scalarNode('model')->info('Model name, e.g. "mistral-small-latest".')->defaultNull()->end()
                         ->scalarNode('model_class')
-                            ->info('Optional Symfony AI model class (e.g. Symfony\\AI\\Platform\\Bridge\\Anthropic\\Claude): the model is then used even when it is missing from the Symfony AI model catalog.')
+                            ->info('Optional Symfony AI model class (e.g. ' . \Symfony\AI\Platform\Bridge\Anthropic\Claude::class . '): the model is then used even when it is missing from the Symfony AI model catalog.')
                             ->defaultNull()
                         ->end()
                         ->arrayNode('options')
